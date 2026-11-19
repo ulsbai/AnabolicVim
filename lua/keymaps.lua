@@ -1,3 +1,10 @@
+-- Make enter not happen twice on raspberry pi, etc
+vim.api.nvim_create_autocmd("UIEnter", {
+  callback = function()
+    io.stdout:write("\27[>0u]")
+  end,
+})
+
 -- Keep indentation when pressing Enter in Insert mode
 vim.keymap.set("i", "<CR>", "<CR>x<BS>", { noremap = true })
 
