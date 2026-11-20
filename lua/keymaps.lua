@@ -11,3 +11,9 @@ vim.keymap.set("i", "<CR>", "<CR>x<BS>", { noremap = true })
 -- Keep indentation when opening new lines with 'o' or 'O' in Normal mode
 vim.keymap.set("n", "o", "ox<BS>", { noremap = true })
 vim.keymap.set("n", "O", "Ox<BS>", { noremap = true })
+
+-- Shortcuts
+vim.keymap.set("n", "<leader>h", "<cmd>noh<CR>")
+vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename)
+vim.keymap.set({'n', 'v', 'o'}, 'H', '^')
+vim.keymap.set({'n', 'v', 'o'}, 'L', '$')

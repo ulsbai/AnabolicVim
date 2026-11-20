@@ -27,6 +27,9 @@ vim.o.autocompletedelay = 200
 vim.o.complete = '.,w,b,o'
 vim.o.completeopt = 'menuone,noselect'
 
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 vim.opt.termguicolors = true
 require("bufferline").setup()
 
@@ -41,3 +44,5 @@ vim.fn.system(cmd)
 if vim.v.shell_error == 0 then
   vim.opt.background = 'light'
 else vim.opt.background='dark' end
+
+vim.opt.background = 'light' -- just for this computer
