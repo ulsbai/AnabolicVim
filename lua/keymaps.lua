@@ -15,5 +15,5 @@ vim.keymap.set("n", "O", "Ox<BS>", { noremap = true })
 -- Shortcuts
 vim.keymap.set("n", "<leader>h", "<cmd>noh<CR>")
 vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename)
-vim.keymap.set({'n', 'v', 'o'}, 'H', '^')
-vim.keymap.set({'n', 'v', 'o'}, 'L', '$')
+vim.keymap.set({'n', 'v', 'o'}, '<leader>h', '^')
+vim.keymap.set({'n', 'v', 'o'}, '<leader>l', '$')
