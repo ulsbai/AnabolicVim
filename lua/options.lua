@@ -36,6 +36,6 @@ require("bufferline").setup()
 
 vim.cmd.colorscheme("catppuccin")
 vim.cmd.highlight('Normal guibg="F6F6F6"')
---vim.api.nvim_set_hl(0, 'Normal', { bg = '#F6F6F6' }) -- Fixed highlight syntax
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 
 vim.opt.background = 'light' -- just for this computer
