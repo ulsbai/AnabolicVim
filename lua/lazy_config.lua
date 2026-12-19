@@ -28,9 +28,17 @@ require("lazy").setup({
       lazy = false, -- neo-tree will lazily load itself
     },
     {
-      'akinsho/bufferline.nvim',
+      "akinsho/bufferline.nvim",
       version = "*",
       dependencies = 'nvim-tree/nvim-web-devicons'
+    },
+    {
+      "nvim-treesitter/nvim-treesitter",
+    },
+    {
+      "powerman/jinja.nvim",
+      lazy = false,
+      opts = {}, -- Must not be lazy-loaded so filetype detection works
     },
     
     -- Themes
