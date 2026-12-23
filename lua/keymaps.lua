@@ -12,8 +12,7 @@ vim.keymap.set("i", "<CR>", "<CR>x<BS>", { noremap=true })
 vim.keymap.set("n", "o", "ox<BS>", { noremap=true })
 vim.keymap.set("n", "O", "Ox<BS>", { noremap=true })
 
--- Auto-closing braces
-vim.keymap.set('i', '{', '{}<Left>', {noremap=true})
+-- Auto-closing braces with enter
 vim.keymap.set('i', '{<CR>', '{<CR>}<ESC>O', {noremap=true})
 
 -- Shortcuts
