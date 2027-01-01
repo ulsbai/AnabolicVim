@@ -1,9 +1,20 @@
 require("mason").setup()
 require("mason-lspconfig").setup({
-  ensure_installed = { "clangd" },
+  ensure_installed = {"clangd", "pyright", "ruff"},
 })
 
--- Configure clangd
+local fmt_group = vim.api.nvim_create_augroup("FormatOnSave", {clear=true})
+
+-- All of the lsp keymaps
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(args)
+        local opts = {buffer=args.buf, silent=true}
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+        vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+    end,
+})
+
+-- Clangd
 vim.lsp.config("clangd", {
   cmd = {
     "clangd",
@@ -17,6 +28,7 @@ vim.lsp.enable("clangd")
 
 -- Auto-format on save using your .clang-format file
 vim.api.nvim_create_autocmd("LspAttach", {
+  group = fmt_group,
   pattern = {"*.c", "*.cpp", "*.h", "*.hpp"},
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
@@ -30,6 +42,48 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end,
       })
     end
+  end,
+})
+
+-- Python linting
+-- AI so it works for env
+-- Helper to find .venv, venv, or env in the project root
+local function get_python_path(workspace)
+  if vim.env.VIRTUAL_ENV then
+    return vim.env.VIRTUAL_ENV .. "/bin/python"
+  end
+  for _, folder in ipairs({ ".venv", "venv", "env" }) do
+    local candidate = workspace .. "/" .. folder .. "/bin/python"
+    if vim.fn.executable(candidate) == 1 then
+      return candidate
+    end
+  end
+  return vim.fn.exepath("python3") or "python"
+end
+
+vim.lsp.config("pyright", {
+  before_init = function(_, config)
+    config.settings = config.settings or {}
+    config.settings.python = config.settings.python or {}
+    config.settings.python.pythonPath = get_python_path(config.root_dir or vim.fn.getcwd())
+  end,
+})
+vim.lsp.enable("pyright")
+vim.lsp.enable("ruff")
+
+-- Auto-format on save using yapf
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = fmt_group,
+  pattern = "*.py",
+  callback = function()
+    -- Save cursor and window scroll view so formatting doesn't jump your screen
+    local view = vim.fn.winsaveview()
+    vim.cmd("silent %!yapf")
+    -- If yapf failed (e.g., syntax error in Python file), undo the error output
+    if vim.v.shell_error ~= 0 then
+      vim.cmd("silent undo")
+    end
+    vim.fn.winrestview(view)
   end,
 })
 
