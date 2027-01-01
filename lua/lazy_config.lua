@@ -40,6 +40,13 @@ require("lazy").setup({
       lazy = false,
       opts = {}, -- Must not be lazy-loaded so filetype detection works
     },
+    {
+      "neovim/nvim-lspconfig",
+      dependencies = {
+        "williamboman/mason.nvim",
+        "williamboman/mason-lspconfig.nvim",
+      },
+    },
     
     -- Themes
     {
